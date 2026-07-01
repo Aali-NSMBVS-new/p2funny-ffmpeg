@@ -1,0 +1,10 @@
+{sh:
+load {av}
+ffmpeg -i $FILE_1 -c copy 1.ts
+ffmpeg -i 1.ts -vf huesaturation=180:strength=100,negate,"[0:v]crop=iw/2:ih:0:0,split=2[tmp][left];[tmp]hflip[right];[left][right]hstack" -af areverse 2.ts
+ffmpeg -i 1.ts -vf huesaturation=180:strength=100,setpts=1/0.67*PTS,"[0:v]crop=iw/2:ih:0:0,split=2[tmp][left];[tmp]hflip[right];[left][right]hstack" -af atempo=0.67,rubberband=pitch=2^(-5/12) 3.ts
+ffmpeg -i 3.ts -vf huesaturation=180:strength=100,negate,"[0:v]crop=iw/2:ih:0:0,split=2[tmp][left];[tmp]hflip[right];[left][right]hstack" -af areverse 4.ts
+ffmpeg -f concat -safe 0 -i "concat:1.ts|2.ts|3.ts|4.ts" -c copy ./output/p2funny_$(basename FILE_1)
+}
+help me i host this on github
+-# use `.t sync to make it better
